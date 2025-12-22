@@ -7,7 +7,7 @@ import { DashboardHeader } from "./DashboardHeader";
 import { TopMenu } from "../Header/TopMenu";
 import { LoadingSkeleton } from "../LoadingSkeleton";
 import { TopMenuTabs } from "../Header/TopMenuTabs";
-import axiosInstance from "@/app/lib/axiosInstance";
+import axiosInstance from "@/lib/axiosInstance";
 
 interface MonitorData {
   requests_received_total: number;

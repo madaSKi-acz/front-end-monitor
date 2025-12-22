@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import axiosInstance from "@/app/lib/axiosInstance";
+import axiosInstance from "@/lib/axiosInstance";
 import { TopMenu } from "@/app/components/Header/TopMenu";
 import { ProductsHeader } from "./ProductsHeader";
 import { ProductsTable } from "./ProductsTable";

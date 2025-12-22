@@ -10,6 +10,7 @@ export function ProductsHeader({
   setSearchQuery: (q: string) => void;
   onAddClick: () => void;
 }) {
+  
   return (
     <div className="mb-8">
       {/* Big Screen: All in one row */}
