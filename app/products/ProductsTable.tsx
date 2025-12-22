@@ -1,3 +1,5 @@
+import { Product } from "@/lib/types";
+
 interface ProductsTableProps {
   loading: boolean;
   error: string | null;
@@ -50,14 +52,6 @@ export function ProductsTable({
         <p className="text-zinc-600 dark:text-zinc-400 text-lg mb-8">
           {searchQuery ? "No products match your search." : "No products found in inventory."}
         </p>
-        {!searchQuery && (
-          <button
-            onClick={onAddClick}
-            className="px-5 py-2 bg-gradient-to-r from-blue-600 to-blue-500 text-white font-medium rounded-md shadow-sm hover:shadow-md transition cursor-pointer text-sm"
-          >
-            Add First Product
-          </button>
-        )}
       </div>
     );
   }

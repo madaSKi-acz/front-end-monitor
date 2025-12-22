@@ -6,13 +6,7 @@ import { TopMenu } from "@/app/components/Header/TopMenu";
 import { ProductsHeader } from "./ProductsHeader";
 import { ProductsTable } from "./ProductsTable";
 import { ProductModal } from "./ProductModal";
-
-interface Product {
-  id: number;
-  name: string;
-  quantity: number;
-  price: number;
-}
+import { Product } from "@/lib/types";
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
