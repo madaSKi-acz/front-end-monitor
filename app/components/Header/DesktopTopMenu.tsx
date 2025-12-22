@@ -11,7 +11,6 @@ interface DesktopTopMenuProps {
 
 export function DesktopTopMenu({ lastUpdated }: DesktopTopMenuProps) {
   const pathname = usePathname();
-  const displayTime = lastUpdated || new Date();
 
   const menuItems = [
     { href: "/", label: "Monitor" },
@@ -27,7 +26,9 @@ export function DesktopTopMenu({ lastUpdated }: DesktopTopMenuProps) {
           {/* Left: Live Time */}
           <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
             <LiveIndicator />
-            <span>{displayTime.toLocaleTimeString()}</span>
+            <span suppressHydrationWarning>
+              {(lastUpdated ?? new Date()).toLocaleTimeString()}
+            </span>
           </div>
 
           {/* Center: Menu */}
@@ -47,7 +48,7 @@ export function DesktopTopMenu({ lastUpdated }: DesktopTopMenuProps) {
             ))}
           </div>
 
-          {/* Right: Dark Mode + Avatar */}
+          {/* Right */}
           <div className="flex items-center gap-4">
             <DarkModeToggle />
             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white font-semibold shadow-lg ring-4 ring-green-500/20 cursor-pointer">
