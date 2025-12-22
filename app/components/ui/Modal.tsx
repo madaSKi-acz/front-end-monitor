@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 
 interface ModalProps {
   isOpen: boolean;
@@ -11,6 +11,20 @@ interface ModalProps {
 }
 
 export function Modal({ isOpen, onClose, title, children, footer }: ModalProps) {
+  // Prevent background scroll when modal is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    // Cleanup on unmount
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   return (
@@ -21,10 +35,9 @@ export function Modal({ isOpen, onClose, title, children, footer }: ModalProps) 
         onClick={onClose}
       />
 
-      {/* Modal Container - Still big (max-w-3xl) */}
+      {/* Modal Container */}
       <div className="relative bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl w-full max-w-3xl mx-4 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-        
-        {/* Header - Now black title, subtle top border instead of full blue bar */}
+        {/* Header */}
         {title && (
           <div className="border-b border-zinc-200 dark:border-zinc-800 px-8 py-6">
             <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
@@ -33,7 +46,7 @@ export function Modal({ isOpen, onClose, title, children, footer }: ModalProps) 
           </div>
         )}
 
-        {/* Body */}
+        {/* Body - Scrollable if needed */}
         <div className="p-8 max-h-[70vh] overflow-y-auto">
           {children}
         </div>
