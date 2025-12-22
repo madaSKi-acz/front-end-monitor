@@ -1,6 +1,8 @@
-import axios from 'axios';
+import axios from "axios";
 
-const BASE_URL = 'http://localhost:8080'; // your Go API
+const BASE_URL = "http://localhost:8080";
+const TOTAL_REQUESTS = 200000;
+const CONCURRENT_USERS = 10;
 
 async function createProduct(i) {
   try {
@@ -10,20 +12,30 @@ async function createProduct(i) {
       quantity: Math.floor(Math.random() * 50) + 1,
     });
   } catch (err) {
-    console.error(`Failed ${i}`);
+    console.error(`Failed request ${i}`);
   }
 }
 
 async function runTest() {
-  console.log("Starting 1000 concurrent product creations...");
+  console.log(
+    `Starting load test: ${TOTAL_REQUESTS} requests with ${CONCURRENT_USERS} concurrent users`
+  );
 
-  const promises = [];
-  for (let i = 1; i <= 1000; i++) {
-    promises.push(createProduct(i));
+  for (let i = 1; i <= TOTAL_REQUESTS; i += CONCURRENT_USERS) {
+    const batch = [];
+
+    for (let j = 0; j < CONCURRENT_USERS && i + j <= TOTAL_REQUESTS; j++) {
+      batch.push(createProduct(i + j));
+    }
+
+    await Promise.all(batch);
+
+    if (i % 100 === 1) {
+      console.log(`Progress: ${Math.min(i + CONCURRENT_USERS - 1, TOTAL_REQUESTS)} / ${TOTAL_REQUESTS}`);
+    }
   }
 
-  await Promise.all(promises);
-  console.log("All 1000 requests finished!");
+  console.log("Load test completed!");
 }
 
 runTest();

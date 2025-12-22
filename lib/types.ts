@@ -14,3 +14,15 @@ export interface RequestLogEntry {
 }
 
 export type RequestFilter = "all" | "success" | "failure";
+
+export type DashboardTab = "metrics" | "logs" | "charts";
+
+
+export interface MetricSnapshot {
+  time: string;
+  cpu: number;
+  ram: number;
+  goroutines: number;
+  disk: number;
+  requests: number;
+}

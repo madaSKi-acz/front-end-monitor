@@ -23,14 +23,46 @@ interface MonitorData {
 }
 
 interface MonitorCardsProps {
-  data: MonitorData | null;
-  formatUptime: (seconds: number) => string;
-  ramPercent: string;
-  diskPercent: string;
+  data: {
+    requests_received_total: number;
+    requests_handled_total: number;
+    cpu_usage_percent: number;
+    ram_usage_mb: number;
+    ram_total_mb: number;
+    disk_usage_gb: number;
+    disk_total_gb: number;
+    goroutines: number;
+    uptime_seconds: number;
+  };
 }
 
-export function MonitorCards({ data, formatUptime, ramPercent, diskPercent }: MonitorCardsProps) {
+export function MonitorCards({ data }: MonitorCardsProps) {
   if (!data) return null;
+
+  const formatUptime = (seconds: number): string => {
+    const d = Math.floor(seconds / 86400);
+    const h = Math.floor((seconds % 86400) / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+
+    return `${d ? `${d}d ` : ""}${h
+      .toString()
+      .padStart(2, "0")}:${m
+      .toString()
+      .padStart(2, "0")}:${s
+      .toString()
+      .padStart(2, "0")}`;
+  };
+
+  const ramPercent =
+    data.ram_total_mb > 0
+      ? ((data.ram_usage_mb / data.ram_total_mb) * 100).toFixed(1)
+      : "—";
+
+  const diskPercent =
+    data.disk_total_gb > 0
+      ? ((data.disk_usage_gb / data.disk_total_gb) * 100).toFixed(1)
+      : "—";
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

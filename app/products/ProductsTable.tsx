@@ -107,7 +107,7 @@ export function ProductsTable({
                   className="border-b border-zinc-200/50 dark:border-zinc-800/50 hover:bg-zinc-50/50 dark:hover:bg-zinc-800/30 transition"
                 >
                   <td className="px-4 py-4 text-zinc-600 dark:text-zinc-400 text-sm">
-                    #{product.id}
+                    {product.id}
                   </td>
                   <td className="px-4 py-4 font-medium text-zinc-900 dark:text-zinc-100 text-sm">
                     {product.name}
