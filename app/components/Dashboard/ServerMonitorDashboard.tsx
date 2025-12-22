@@ -10,7 +10,7 @@ import { RequestLogTable } from "../RequestsTable/RequestLogTable";
 import { LoadingSkeleton } from "../LoadingSkeleton";
 import { MetricsChart } from "./MetricsChart";
 import { MetricSelector } from "./MetricSelector";
-import { MetricKey, MetricSnapshot } from "@/lib/metrics";
+import { ChartMetric, MetricSnapshot } from "@/lib/metrics";
 
 interface MonitorData {
   requests_received_total: number;
@@ -42,7 +42,7 @@ export function ServerMonitorDashboard() {
   const [activeTab, setActiveTab] =
     useState<"metrics" | "logs" | "charts">("metrics");
   const [selectedMetric, setSelectedMetric] =
-    useState<MetricKey>("cpu");
+  useState<ChartMetric>("cpu");
 
   const fetchData = async () => {
     try {

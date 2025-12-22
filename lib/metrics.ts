@@ -5,6 +5,8 @@ export type MetricKey =
   | "goroutines"
   | "requests";
 
+export type ChartMetric = MetricKey | "all";
+
 export interface MetricSnapshot {
   time: string;
   cpu: number;
