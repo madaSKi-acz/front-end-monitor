@@ -1,11 +1,13 @@
-// app/components/ServerMonitorDashboard.tsx
 "use client";
 
 import { useEffect, useState } from "react";
-import axiosInstance from "@/app/lib/axiosInstance";
-import { LiveIndicator } from "./LiveIndicator";
 import { MonitorCards } from "./MonitorCards";
-import { RequestLogTable } from "./RequestLogTable";
+import { RequestLogTable } from "../RequestsTable/RequestLogTable";
+import { DashboardHeader } from "./DashboardHeader";
+import { TopMenu } from "../Header/TopMenu";
+import { LoadingSkeleton } from "../LoadingSkeleton";
+import { TopMenuTabs } from "../Header/TopMenuTabs";
+import axiosInstance from "@/app/lib/axiosInstance";
 
 interface MonitorData {
   requests_received_total: number;
@@ -32,6 +34,7 @@ export function ServerMonitorDashboard() {
   const [requestLogs, setRequestLogs] = useState<RequestLogEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const [activeTab, setActiveTab] = useState<'metrics' | 'logs'>('metrics');
 
   const fetchData = async () => {
     try {
@@ -78,46 +81,40 @@ export function ServerMonitorDashboard() {
     : "—";
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-zinc-50 to-zinc-100 dark:from-black dark:to-zinc-950 py-12 px-4">
-      <div className="max-w-5xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-zinc-900 dark:text-zinc-100 mb-4">
-            Server Monitor
-          </h1>
-          <p className="text-zinc-600 dark:text-zinc-400 text-lg mb-2">
-            Real-time system and application metrics
-          </p>
-          {lastUpdated && (
-            <p className="text-sm text-zinc-500 flex items-center justify-center gap-2">
-              Updated: {lastUpdated.toLocaleTimeString()}
-              <LiveIndicator />
-            </p>
-          )}
-        </div>
-
-        {/* Loading Skeleton */}
+    <div className="min-h-screen bg-gradient-to-br from-zinc-50 to-zinc-100 dark:from-black dark:to-zinc-950">
+      <TopMenu />
+      
+      <div className="max-w-6xl mx-auto px-4 py-8">
+        <DashboardHeader lastUpdated={lastUpdated} />
+        
         {loading && !data ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[...Array(6)].map((_, i) => (
-              <div key={i} className="animate-pulse">
-                <div className="h-40 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
-              </div>
-            ))}
-          </div>
+          <LoadingSkeleton />
         ) : (
-          <>
-            <MonitorCards
-              data={data}
-              formatUptime={formatUptime}
-              ramPercent={ramPercent}
-              diskPercent={diskPercent}
+          <div className="space-y-8">
+            <TopMenuTabs 
+              activeTab={activeTab} 
+              setActiveTab={setActiveTab}
+              hasData={!!data}
+              hasLogs={requestLogs.length > 0}
             />
-            <RequestLogTable logs={requestLogs} />
-          </>
+            
+            <div className="animate-fadeIn">
+              {activeTab === 'metrics' && data && (
+                <MonitorCards
+                  data={data}
+                  formatUptime={formatUptime}
+                  ramPercent={ramPercent}
+                  diskPercent={diskPercent}
+                />
+              )}
+              {activeTab === 'logs' && (
+                <RequestLogTable logs={requestLogs} />
+              )}
+            </div>
+          </div>
         )}
 
-        <div className="mt-12 text-center text-sm text-zinc-500">
+        <div className="mt-16 text-center text-sm text-zinc-500">
           Monitoring{" "}
           <span className="font-mono font-semibold">http://localhost:8080/monitor</span>
         </div>

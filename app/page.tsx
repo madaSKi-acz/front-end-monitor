@@ -1,6 +1,6 @@
 // app/page.tsx
-import { ServerMonitorDashboard } from "@/app/components/ServerMonitorDashboard";
+import { ServerMonitorDashboard } from "@/app/components/Dashboard/ServerMonitorDashboard";
 
-export default function Home() {
+export default function HomePage() {
   return <ServerMonitorDashboard />;
 }
